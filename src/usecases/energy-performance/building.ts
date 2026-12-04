@@ -26,10 +26,12 @@ export const BuildingTemplate: StellioTemplate = {
     height: {
         ...getNumericProp({ title: 'Hauteur du bâtiment (m)', minimum: 0 }, 'MTR'),
     },
+    // One or more stations (data model D42): the one with an operatStationCode gives the degree days
     hasWeatherInformation: {
-        ...getRelationshipProp({
-            formLabel: 'Station météo (DJU)',
-            targetTemplateObjectId: 'urn:ngsi-ld:WeatherInformation:Template',
+        ...getMultiRelationshipProp({
+            formLabel: 'Stations météo (station OPERAT pour les DJU, capteur local éventuel)',
+            formLabelPerItem: 'Choisir une station météo',
+            listOfAllowedRelationships: ['urn:ngsi-ld:WeatherInformation:Template'],
         }),
     },
     hasUsage: {

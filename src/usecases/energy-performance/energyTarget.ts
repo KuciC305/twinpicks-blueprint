@@ -11,8 +11,8 @@ const entityType = 'EnergyTarget';
 
 /**
  * Consumption target of a building, all energies: a reduction compared with a reference year
- * and/or an absolute intensity. `targetSource` = `tertiaryDecree` marks the targets the
- * Conformité use case will own (to connect with RegulatoryQualification later).
+ * and/or an absolute intensity. The tertiary decree targets are not EnergyTargets: they live in the
+ * energy-compliance use case (RegulatoryQualification, EnergyDeclaration; data model D25).
  */
 export const EnergyTargetTemplate: StellioTemplate = {
     id: `urn:ngsi-ld:${entityType}:Template`,
@@ -27,7 +27,7 @@ export const EnergyTargetTemplate: StellioTemplate = {
         }),
     },
     targetSource: {
-        ...getEnumProp({ title: "Origine de l'objectif", enum: ['internal', 'tertiaryDecree'] }),
+        ...getEnumProp({ title: "Origine de l'objectif", enum: ['internal'] }),
     },
     referenceYear: {
         ...getNumericProp({ title: 'Année de référence', minimum: 2010, maximum: 2100 }),

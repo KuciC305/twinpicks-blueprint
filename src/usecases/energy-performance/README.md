@@ -28,18 +28,18 @@ Space ─┘ isPartOf        │
 | Entity | Role |
 |--------|------|
 | `Site` | `name` (portfolio filter), `postalAddress` (the postal code gives the climate zone of a scenario). |
-| `Building` | `floorArea` (kWh/m²), `hasWeatherInformation` (degree days), `hasUsage`, `isPartOf` (filters), `location` (map: the footprint is selected on it), `rnb` (filled by that selection, not read by this dashboard: keeps the RNB identifier of the building for the others), `height` (optional, map). |
+| `Building` | `floorArea` (kWh/m²), `hasWeatherInformation` (one or more stations; the one with an `operatStationCode` gives the degree days, D42), `hasUsage`, `isPartOf` (filters), `location` (map: the footprint is selected on it), `rnb` (filled by that selection, not read by this dashboard: keeps the RNB identifier of the building for the others), `height` (optional, map). |
 | `Storey` | Optional. `elevation` and `height`: height on the map when the building has none (else 6 m is drawn). Links the spaces to their building. |
 | `Space` | Optional. `floorArea`: heating setpoint of one space in a scenario. Without spaces, a scenario applies to the whole building. |
-| `Usage` | `name`: portfolio filter, comparison with similar buildings, sector suggested in a scenario. |
+| `Usage` | `name`: portfolio filter, comparison with similar buildings, sector suggested in a scenario. `code` and `nomenclatureSource`: the usage nomenclature of the tenant (M57, OPERAT…, D44). |
 | `DeliveryPoint` | `fluidType`, `controlledAsset`; its measured `consumption` comes from ingestion and feeds every indicator. |
 | `WeatherInformation` | Weather station. Daily `temperature` instances, one `datasetId` per statistic: `urn:ngsi-ld:Dataset:{source}:temperatureMin:P1D` and `…:temperatureMax:P1D`. The dashboard computes the degree days from them. |
 | `EnergyAction` | Improvement action on a building: category, status, priority, fluids, start and end dates, cost, estimated saving (kWh/year). The gain is measured by the dashboard (before `startDate` vs after `endDate`). `refEnergyTarget` (optional, several possible, one instance per target with its `datasetId`) names the targets the action is meant for: the target's action plan. The dashboard also shows, apart, the other actions of the target's building ending in its period. |
-| `EnergyTarget` | Building target, all energies: reference year, target year, reduction in % and/or absolute intensity (kWh/m²/year), climate-adjusted or not. `targetSource` = `tertiaryDecree` marks the targets to connect with the Conformité use case later. |
+| `EnergyTarget` | Building target, all energies: reference year, target year, reduction in % and/or absolute intensity (kWh/m²/year), climate-adjusted or not. `targetSource` = `internal`. The tertiary decree targets are not `EnergyTarget`s: they stay in the energy-compliance use case (D25); showing them read-only here is still to do. |
 
 `Site`, `Building`, `Storey`, `Space`, `Usage` and `DeliveryPoint` are light versions of the building-management ones, limited to what the dashboard reads, with the same attribute names: an entity created there is read here, provided it is in the scope of this use case. There is no portfolio entity: a portfolio is a filter on site and usage.
 
-Enum values are stable English codes (`lighting`, `inProgress`, `tertiaryDecree`…).
+Enum values are stable English codes (`lighting`, `inProgress`, `internal`…).
 
 ## Action plan from a scenario
 
@@ -64,9 +64,9 @@ Every user of the use case needs to create and write `EnergyAction` in its scope
 
 ## Open points (data model, to do)
 
-- Which surface: `floorArea` (building-management) vs `tertiaryFloorArea` (Conformité `RegulatoryQualification`).
+- Which surface: answered by D30: `floorArea` for every kWh/m² outside the tertiary decree, the decree surfaces on the energy-compliance entities.
 - Attendance / activity normalisation: not modelled yet.
-- `EnergyTarget` vs `RegulatoryQualification.referenceYear` / `absoluteTarget2030`: to connect when the Conformité blueprint is published.
+- Tertiary decree targets in this dashboard (D25): read from `RegulatoryQualification` / `EnergyDeclaration`, with the energy-compliance rule; how this use case reaches those entities (their scope) and links to the energy-compliance one is open (Redmine #8332).
 - Scenarios are only kept in the browser: sharing them needs a new entity, one per scenario.
 - Nothing says which delivery point heats a building: electric heating is estimated from the weather. A usage on the delivery point (or a heating sub-meter) would replace the estimate.
 - Where computed results go (normalised consumption, performance score): data model §6.
