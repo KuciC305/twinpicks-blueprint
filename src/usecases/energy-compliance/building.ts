@@ -2,6 +2,7 @@ import { StellioTemplate } from 'src/interfaces';
 import {
     getGeoPropertyProp,
     getJsonPropertyProp,
+    getMultiRelationshipProp,
     getRelationshipProp,
     getSimpleTextProp,
 } from '../../utils/blueprintHelpers';
@@ -31,6 +32,17 @@ export const BuildingTemplate: StellioTemplate = {
     },
     rnb: {
         ...getJsonPropertyProp({ formLabel: 'Référentiel national des bâtiments', canSelfInit: true }),
+    },
+    /**
+     * Stations météo du bâtiment, comme dans building-management (modèle de données D42) : la station OPERAT est celle
+     * qui a un operatStationCode (colonne Station_meteo_efa du fichier EFA)
+     */
+    hasWeatherInformation: {
+        ...getMultiRelationshipProp({
+            formLabel: 'Stations météo (dont la station OPERAT)',
+            formLabelPerItem: 'Choisir une station météo',
+            listOfAllowedRelationships: ['urn:ngsi-ld:WeatherInformation:Template'],
+        }),
     },
     jsonSchema: {
         type: 'Property',

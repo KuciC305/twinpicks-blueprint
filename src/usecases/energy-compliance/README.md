@@ -22,11 +22,12 @@ budgets, or the edition of the building register.
 
 ```text
 Site ◄──isPartOf── Building ◄──refBuilding── RegulatoryQualification (EFA of OPERAT)
-                      ▲  ▲                    EnergyDeclaration (one per year)
-                      │  └──refBuilding────── BuildingAutomationSystem
-                      │                       ComplianceEvidence
-                      │                       TechnicalFile
-                      └──isObserving───────── DeliveryPoint
+                      │ ▲ ▲                   EnergyDeclaration (one per year)
+                      │ │ └──refBuilding───── BuildingAutomationSystem
+                      │ │                     ComplianceEvidence
+                      │ │                     TechnicalFile
+                      │ └──controlledAsset─── DeliveryPoint
+                      └──hasWeatherInformation──► WeatherInformation (OPERAT station: operatStationCode)
 
 OperatStructure (one per use case)            OperatAccount
 ```
@@ -35,6 +36,12 @@ The compliance entities point to the building (`refBuilding`) so that the buildi
 with other use cases, is never modified by the compliance work. `OperatStructure` is the legal
 entity of the use case as declared in OPERAT, and `OperatAccount` the user accounts to create for
 it: neither is linked to a building.
+
+The OPERAT weather station of an EFA (`Station_meteo_efa`) is the `WeatherInformation` linked to the
+building (`hasWeatherInformation`) that has an `operatStationCode` (data model D42): the station is
+stored once, on the weather station shared with the building management and performance use cases.
+A building may also link a local station without code. The `WeatherInformation` template is the one of
+the building management blueprint: keep both identical.
 
 The dashboard exports the OPERAT import files from these entities, in the format of the official
 templates (Imports CSV of the OPERAT resources): EFA (V6.0), consumptions of a year and of the
@@ -52,11 +59,12 @@ of each energy and distribution (`consumptions`) and the usage intensity indicat
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Site                     | Site regroupant un ou plusieurs bâtiments.                                                                                                 |
 | Building                 | Bâtiment localisé (emprise) et rattaché au RNB ; son DPE est recherché dans la BDNB à partir de l'identifiant RNB.                          |
-| RegulatoryQualification  | Entité fonctionnelle assujettie (EFA) au décret tertiaire : surface tertiaire, activités (sous-catégories OPERAT), effectif, heures d'ouverture, référence OPERAT, qualité et cas d'assujettissement, établissement, propriétaires, occupant, locaux (IUB), station météo, année de référence, objectif en valeur absolue, justification des écarts. |
+| RegulatoryQualification  | Entité fonctionnelle assujettie (EFA) au décret tertiaire : surface tertiaire, activités (sous-catégories OPERAT), effectif, heures d'ouverture, référence OPERAT, qualité et cas d'assujettissement, établissement, propriétaires, occupant, locaux (IUB), année de référence, objectif en valeur absolue, justification des écarts. |
 | EnergyDeclaration        | Consommations annuelles par énergie (dans son unité) et par répartition, dont chauffage et refroidissement, recharge des véhicules électriques, indicateurs d'intensité d'usage, consommation ajustée (climat, activité), sources des données et statut de transmission à OPERAT. |
 | BuildingAutomationSystem | Système d'automatisation et de contrôle (BACS) : puissance CVC, statut, fonctions présentes, inspections.                                  |
 | ComplianceEvidence       | Justificatif archivé : compte-rendu d'inspection, certificat d'exemption, audit, attestation OPERAT, DPE.                                  |
 | DeliveryPoint            | Compteur rattaché à un bâtiment ou à un site, source des consommations déclarées.                                                          |
+| WeatherInformation       | Station météo liée au bâtiment ; celle qui a un code OPERAT (`operatStationCode`) est la station météo de l'EFA.                          |
 | TechnicalFile            | Dossier technique OPERAT modulant l'objectif 2030 d'une EFA : types de modulation, objectif modulé, porteur, auteurs des études.           |
 | OperatStructure          | Structure assujettie (entité juridique du cas d'usage) déclarée sur OPERAT : nature, identifiant, adresse, représentant légal.             |
 | OperatAccount            | Compte utilisateur OPERAT de la structure assujettie, interne ou mandaté : identité, profil, structure mandatée.                           |
@@ -64,7 +72,8 @@ of each energy and distribution (`consumptions`) and the usage intensity indicat
 **Relations principales**
 Building → Site : un bâtiment isPartOf un site.
 RegulatoryQualification, EnergyDeclaration, BuildingAutomationSystem, ComplianceEvidence, TechnicalFile → Building : refBuilding.
-DeliveryPoint → Building ou Site : isObserving.
+DeliveryPoint → Building ou Site : controlledAsset.
+Building → WeatherInformation : hasWeatherInformation (une ou plusieurs stations, dont la station OPERAT).
 
 ### Enumerations
 

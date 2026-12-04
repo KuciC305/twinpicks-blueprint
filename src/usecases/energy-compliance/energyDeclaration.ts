@@ -2,7 +2,7 @@ import { StellioTemplate } from 'src/interfaces';
 import {
     getDateProp,
     getEnumProp,
-    getIntegerProp,
+    getNumericProp,
     getMultiAttributeProp,
     getRelationshipProp,
     getSimpleTextProp,
@@ -23,14 +23,14 @@ export const EnergyDeclarationTemplate: StellioTemplate = {
         }),
     },
     declarationYear: {
-        ...getIntegerProp({ title: 'Année des consommations déclarées', minimum: 2010 }),
+        ...getNumericProp({ title: 'Année des consommations déclarées', minimum: 2010 }),
     },
     declaredFloorArea: {
-        ...getIntegerProp({ title: 'Surface déclarée (m²)', minimum: 0 }, 'MTK'),
+        ...getNumericProp({ title: 'Surface déclarée (m²)', minimum: 0 }, 'MTK'),
     },
     consumptions: {
         ...getMultiAttributeProp({
-            propertySchemaDefinition: getIntegerProp({
+            propertySchemaDefinition: getNumericProp({
                 title: "Quantité consommée, dans l'unité de l'énergie (kWh, kg, litres, m³ ou stères)",
                 minimum: 0,
             }),
@@ -68,23 +68,23 @@ export const EnergyDeclarationTemplate: StellioTemplate = {
                         enum: ['individual', 'distributed', 'common'],
                     }),
                 ],
-                ['heatingQuantity', getIntegerProp({ title: 'Dont chauffage', minimum: 0 })],
-                ['coolingQuantity', getIntegerProp({ title: 'Dont refroidissement', minimum: 0 })],
+                ['heatingQuantity', getNumericProp({ title: 'Dont chauffage', minimum: 0 })],
+                ['coolingQuantity', getNumericProp({ title: 'Dont refroidissement', minimum: 0 })],
             ],
         }),
     },
     evChargingPoints: {
-        ...getIntegerProp({ title: 'Nombre de bornes de recharge de véhicules électriques', minimum: 0 }),
+        ...getNumericProp({ title: 'Nombre de bornes de recharge de véhicules électriques', minimum: 0 }),
     },
     evChargingConsumption: {
-        ...getIntegerProp(
+        ...getNumericProp(
             { title: "Consommation d'électricité des bornes de recharge (IRVE, kWh)", minimum: 0 },
             'KWH'
         ),
     },
     usageIndicators: {
         ...getMultiAttributeProp({
-            propertySchemaDefinition: getIntegerProp({ title: "Valeur de l'indicateur", minimum: 0 }),
+            propertySchemaDefinition: getNumericProp({ title: "Valeur de l'indicateur", minimum: 0 }),
             formLabel: "Indicateurs d'intensité d'usage OPERAT",
             subProps: [
                 ['indicator', getSimpleTextProp({ title: "Code de l'indicateur (NB_H_OUVREES, T_OCC…)" })],
@@ -98,7 +98,7 @@ export const EnergyDeclarationTemplate: StellioTemplate = {
         }),
     },
     adjustedConsumption: {
-        ...getIntegerProp({ title: 'Consommation ajustée climat et activité (kWh)', minimum: 0 }, 'KWH'),
+        ...getNumericProp({ title: 'Consommation ajustée climat et activité (kWh)', minimum: 0 }, 'KWH'),
     },
     dataSource: {
         ...getEnumProp({
@@ -123,7 +123,7 @@ export const EnergyDeclarationTemplate: StellioTemplate = {
         ...getSimpleTextProp({ title: "Lien vers l'attestation OPERAT" }),
     },
     operatDeclarationId: {
-        ...getIntegerProp({
+        ...getNumericProp({
             title: 'Identifiant de la déclaration dans OPERAT (renseigné par la soumission API)',
             minimum: 1,
         }),

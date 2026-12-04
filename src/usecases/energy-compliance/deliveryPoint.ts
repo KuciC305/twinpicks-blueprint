@@ -18,9 +18,11 @@ export const DeliveryPointTemplate: StellioTemplate = {
             enum: ['electricity', 'gas', 'water', 'districtHeating', 'districtCooling', 'heatingOil'],
         }),
     },
-    isObserving: {
+    // Same link as building-management: the dashboard still reads the former isObserving
+    controlledAsset: {
         ...getRelationshipProp({
-            formLabel: "Est en train d'observer",
+            formLabel: 'Actif contrôlé',
+            targetTemplateObjectId: 'urn:ngsi-ld:Building:Template',
             listOfAllowedRelationships: ['urn:ngsi-ld:Building:Template', 'urn:ngsi-ld:Site:Template'],
         }),
     },
@@ -29,7 +31,7 @@ export const DeliveryPointTemplate: StellioTemplate = {
         value: {
             schemaType: entityType,
             title: 'Point de livraison',
-            required: ['name', 'deliveryPointNumber', 'fluidType', 'isObserving'],
+            required: ['name', 'deliveryPointNumber', 'fluidType', 'controlledAsset'],
             description: 'Compteur rattaché à un bâtiment ou à un site, source des consommations déclarées.',
             minimum: 0,
             identifier: 'deliveryPointNumber',

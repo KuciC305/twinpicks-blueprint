@@ -8,6 +8,7 @@ import { DeliveryPointTemplate } from './deliveryPoint';
 import { OperatStructureTemplate } from './operatStructure';
 import { OperatAccountTemplate } from './operatAccount';
 import { TechnicalFileTemplate } from './technicalFile';
+import { WeatherInformationTemplate } from './weatherInformation';
 
 import { generateBlueprintFile } from '../../utils';
 
@@ -22,6 +23,7 @@ const blueprint = [
     OperatStructureTemplate,
     OperatAccountTemplate,
     TechnicalFileTemplate,
+    WeatherInformationTemplate,
 ];
 
 const usecasePathName = __dirname.split(/dist[\\/]/)[1];

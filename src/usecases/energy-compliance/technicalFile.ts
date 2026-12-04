@@ -2,7 +2,7 @@ import { StellioTemplate } from 'src/interfaces';
 import {
     getBooleanProp,
     getEnumProp,
-    getIntegerProp,
+    getNumericProp,
     getRelationshipProp,
     getSimpleTextProp,
 } from '../../utils/blueprintHelpers';
@@ -25,10 +25,10 @@ export const TechnicalFileTemplate: StellioTemplate = {
         ...getSimpleTextProp({ title: 'Référence du dossier technique (30 caractères au plus)' }),
     },
     year: {
-        ...getIntegerProp({ title: 'Année du dossier technique', minimum: 2020 }),
+        ...getNumericProp({ title: 'Année du dossier technique', minimum: 2020 }),
     },
     modulatedTarget2030: {
-        ...getIntegerProp({ title: 'Objectif 2030 en valeur absolue modulé (kWh/m²/an)', minimum: 0 }),
+        ...getNumericProp({ title: 'Objectif 2030 en valeur absolue modulé (kWh/m²/an)', minimum: 0 }),
     },
     hasTechnicalModulation: {
         ...getBooleanProp({ title: 'Modulation pour contraintes techniques' }),

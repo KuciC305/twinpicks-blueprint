@@ -144,6 +144,29 @@
                 }
             }
         },
+        "hasWeatherInformation": {
+            "type": "Relationship",
+            "object": "urn:ngsi-ld:WeatherInformation:Template",
+            "jsonSchema": {
+                "type": "Property",
+                "value": {
+                    "schemaType": "array",
+                    "order": 11,
+                    "title": "Stations météo (dont la station OPERAT)",
+                    "items": {
+                        "type": "Relationship",
+                        "object": "urn:ngsi-ld:WeatherInformation:Template",
+                        "jsonSchema": {
+                            "type": "Property",
+                            "value": {
+                                "schemaType": "string",
+                                "title": "Choisir une station météo"
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "jsonSchema": {
             "type": "Property",
             "value": {
@@ -171,7 +194,7 @@
                     "friendlyAttributeName": "Nom",
                     "schemaType": "string",
                     "title": "Nom de la qualification",
-                    "order": 11
+                    "order": 12
                 }
             }
         },
@@ -183,7 +206,7 @@
                 "value": {
                     "schemaType": "relationship",
                     "title": "Bâtiment qualifié",
-                    "order": 12
+                    "order": 13
                 }
             }
         },
@@ -197,7 +220,7 @@
                     "schemaType": "integer",
                     "minimum": 0,
                     "title": "Surface de plancher tertiaire (m²)",
-                    "order": 13
+                    "order": 14
                 }
             }
         },
@@ -220,7 +243,7 @@
                         "other"
                     ],
                     "title": "Catégorie d'activité simplifiée (comparaisons du tableau de bord)",
-                    "order": 14
+                    "order": 15
                 }
             }
         },
@@ -233,7 +256,7 @@
                     "schemaType": "integer",
                     "minimum": 0,
                     "title": "Effectif (personnes)",
-                    "order": 15
+                    "order": 16
                 }
             }
         },
@@ -247,7 +270,7 @@
                     "minimum": 0,
                     "maximum": 168,
                     "title": "Heures d'ouverture par semaine",
-                    "order": 16
+                    "order": 17
                 }
             }
         },
@@ -259,7 +282,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Référence OPERAT de l'entité fonctionnelle assujettie (EFA)",
-                    "order": 17
+                    "order": 18
                 }
             }
         },
@@ -277,7 +300,7 @@
                         "COPRO"
                     ],
                     "title": "Qualité de l'assujetti (PROP_OCCUPANT : propriétaire occupant, PROP : propriétaire non occupant, PRENEUR_BAIL : preneur à bail ou occupant, COPRO : syndicat de copropriété)",
-                    "order": 18
+                    "order": 19
                 }
             }
         },
@@ -295,7 +318,7 @@
                         "3"
                     ],
                     "title": "Cas d'assujettissement (1A : bâtiment tertiaire mono-occupant, 1B : multi-occupant, 2 : parties d'un bâtiment mixte, 3 : ensemble de bâtiments d'un site)",
-                    "order": 19
+                    "order": 20
                 }
             }
         },
@@ -309,7 +332,7 @@
                     "minimum": 1,
                     "maximum": 12,
                     "title": "Mois de début de la période de déclaration (1 à 12)",
-                    "order": 20
+                    "order": 21
                 }
             }
         },
@@ -323,7 +346,7 @@
                     "minimum": 1,
                     "maximum": 31,
                     "title": "Jour de début de la période de déclaration (1 à 31)",
-                    "order": 21
+                    "order": 22
                 }
             }
         },
@@ -335,7 +358,7 @@
                 "value": {
                     "schemaType": "boolean",
                     "title": "Établissement sans SIRET (État, collectivité ou entreprise sans SIRET)",
-                    "order": 22
+                    "order": 23
                 }
             }
         },
@@ -353,7 +376,7 @@
                         "AUTRE"
                     ],
                     "title": "Type d'identifiant de l'établissement assujetti",
-                    "order": 23
+                    "order": 24
                 }
             }
         },
@@ -365,7 +388,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Nom de l'identifiant de l'établissement assujetti (type AUTRE, ou PP pour un particulier)",
-                    "order": 24
+                    "order": 25
                 }
             }
         },
@@ -377,7 +400,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Identifiant de l'établissement assujetti",
-                    "order": 25
+                    "order": 26
                 }
             }
         },
@@ -395,7 +418,7 @@
                         "AUTRE"
                     ],
                     "title": "Type d'identifiant du propriétaire",
-                    "order": 26
+                    "order": 27
                 }
             }
         },
@@ -407,7 +430,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Nom de l'identifiant du propriétaire (type AUTRE, ou PP pour un particulier)",
-                    "order": 27
+                    "order": 28
                 }
             }
         },
@@ -419,19 +442,19 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Identifiant du propriétaire",
-                    "order": 28
+                    "order": 29
                 }
             }
         },
         "owner1OwnershipStartDate": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.790Z",
+            "value": "2026-12-04T13:35:49.924Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
                     "schemaType": "date",
                     "title": "Date de début de propriété du propriétaire",
-                    "order": 29,
+                    "order": 30,
                     "dateMode": "date"
                 }
             }
@@ -450,7 +473,7 @@
                         "AUTRE"
                     ],
                     "title": "Type d'identifiant du second propriétaire",
-                    "order": 30
+                    "order": 31
                 }
             }
         },
@@ -462,7 +485,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Nom de l'identifiant du second propriétaire (type AUTRE, ou PP pour un particulier)",
-                    "order": 31
+                    "order": 32
                 }
             }
         },
@@ -474,19 +497,19 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Identifiant du second propriétaire",
-                    "order": 32
+                    "order": 33
                 }
             }
         },
         "owner2OwnershipStartDate": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.790Z",
+            "value": "2026-12-04T13:35:49.924Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
                     "schemaType": "date",
                     "title": "Date de début de propriété du second propriétaire",
-                    "order": 33,
+                    "order": 34,
                     "dateMode": "date"
                 }
             }
@@ -499,7 +522,7 @@
                 "value": {
                     "schemaType": "boolean",
                     "title": "Locaux vacants (propriétaire non occupant ou copropriété)",
-                    "order": 34
+                    "order": 35
                 }
             }
         },
@@ -518,7 +541,7 @@
                         "AUTRE"
                     ],
                     "title": "Type d'identifiant de l'occupant",
-                    "order": 35
+                    "order": 36
                 }
             }
         },
@@ -530,7 +553,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Nom de l'identifiant de l'occupant (type AUTRE, ou PP pour un particulier)",
-                    "order": 36
+                    "order": 37
                 }
             }
         },
@@ -542,7 +565,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Identifiant de l'occupant",
-                    "order": 37
+                    "order": 38
                 }
             }
         },
@@ -554,7 +577,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Dénomination de l'occupant (établissement sans SIRET)",
-                    "order": 38
+                    "order": 39
                 }
             }
         },
@@ -572,7 +595,7 @@
                         "AUTRE"
                     ],
                     "title": "Type d'identifiant du syndicat de copropriété",
-                    "order": 39
+                    "order": 40
                 }
             }
         },
@@ -584,7 +607,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Nom de l'identifiant du syndicat de copropriété (type AUTRE, ou PP pour un particulier)",
-                    "order": 40
+                    "order": 41
                 }
             }
         },
@@ -596,7 +619,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Identifiant du syndicat de copropriété",
-                    "order": 41
+                    "order": 42
                 }
             }
         },
@@ -614,7 +637,7 @@
                         "AUTRE"
                     ],
                     "title": "Type d'identifiant du prestataire mandaté",
-                    "order": 42
+                    "order": 43
                 }
             }
         },
@@ -626,7 +649,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Nom de l'identifiant du prestataire mandaté (type AUTRE, ou PP pour un particulier)",
-                    "order": 43
+                    "order": 44
                 }
             }
         },
@@ -638,7 +661,7 @@
                 "value": {
                     "schemaType": "string",
                     "title": "Identifiant du prestataire mandaté",
-                    "order": 44
+                    "order": 45
                 }
             }
         },
@@ -651,7 +674,7 @@
                     "value": {
                         "schemaType": "string",
                         "title": "Préfixe cadastral",
-                        "order": 46
+                        "order": 47
                     }
                 }
             },
@@ -663,7 +686,7 @@
                     "value": {
                         "schemaType": "string",
                         "title": "Section cadastrale",
-                        "order": 47
+                        "order": 48
                     }
                 }
             },
@@ -675,7 +698,7 @@
                     "value": {
                         "schemaType": "string",
                         "title": "Numéro de parcelle",
-                        "order": 48
+                        "order": 49
                     }
                 }
             },
@@ -687,7 +710,7 @@
                     "value": {
                         "schemaType": "string",
                         "title": "Numéro de lot (0 sans lot)",
-                        "order": 49
+                        "order": 50
                     }
                 }
             },
@@ -698,7 +721,7 @@
                 "value": {
                     "schemaType": "array",
                     "title": "Locaux de l'EFA (identifiant unique bâtimentaire, IUB)",
-                    "order": 50,
+                    "order": 51,
                     "items": {
                         "type": "Property",
                         "value": "Dénomination du local",
@@ -707,7 +730,7 @@
                             "value": {
                                 "schemaType": "string",
                                 "title": "Dénomination du local",
-                                "order": 45
+                                "order": 46
                             }
                         }
                     }
@@ -725,7 +748,7 @@
                         "schemaType": "integer",
                         "minimum": 0,
                         "title": "Surface allouée (m²)",
-                        "order": 52
+                        "order": 53
                     }
                 }
             },
@@ -736,7 +759,7 @@
                 "value": {
                     "schemaType": "array",
                     "title": "EFA liées (3 au plus)",
-                    "order": 53,
+                    "order": 54,
                     "items": {
                         "type": "Property",
                         "value": "Référence OPERAT de l'EFA liée",
@@ -745,7 +768,7 @@
                             "value": {
                                 "schemaType": "string",
                                 "title": "Référence OPERAT de l'EFA liée",
-                                "order": 51
+                                "order": 52
                             }
                         }
                     }
@@ -763,7 +786,7 @@
                         "schemaType": "integer",
                         "minimum": 0,
                         "title": "Surface de plancher de l'activité (m², facultative pour une seule activité)",
-                        "order": 55
+                        "order": 56
                     }
                 }
             },
@@ -774,7 +797,7 @@
                 "value": {
                     "schemaType": "array",
                     "title": "Sous-catégories d'activité OPERAT",
-                    "order": 56,
+                    "order": 57,
                     "items": {
                         "type": "Property",
                         "value": "Code de la sous-catégorie d'activité OPERAT (SCAP…)",
@@ -783,22 +806,10 @@
                             "value": {
                                 "schemaType": "string",
                                 "title": "Code de la sous-catégorie d'activité OPERAT (SCAP…)",
-                                "order": 54
+                                "order": 55
                             }
                         }
                     }
-                }
-            }
-        },
-        "weatherStation": {
-            "type": "Property",
-            "value": "Code Météo-France de la station météo la plus représentative (8 chiffres)",
-            "jsonSchema": {
-                "type": "Property",
-                "value": {
-                    "schemaType": "string",
-                    "title": "Code Météo-France de la station météo la plus représentative (8 chiffres)",
-                    "order": 57
                 }
             }
         },
@@ -1138,7 +1149,7 @@
         },
         "transmittedAt": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.791Z",
+            "value": "2026-12-04T13:35:49.925Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
@@ -1303,7 +1314,7 @@
         },
         "installationDate": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.791Z",
+            "value": "2026-12-04T13:35:49.926Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
@@ -1316,7 +1327,7 @@
         },
         "lastInspectionDate": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.791Z",
+            "value": "2026-12-04T13:35:49.926Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
@@ -1329,7 +1340,7 @@
         },
         "nextInspectionDate": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.791Z",
+            "value": "2026-12-04T13:35:49.926Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
@@ -1423,7 +1434,7 @@
         },
         "issuedAt": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.791Z",
+            "value": "2026-12-04T13:35:49.927Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
@@ -1436,7 +1447,7 @@
         },
         "validUntil": {
             "type": "Property",
-            "value": "2026-10-22T13:47:34.791Z",
+            "value": "2026-12-04T13:35:49.927Z",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
@@ -1523,14 +1534,14 @@
                 }
             }
         },
-        "isObserving": {
+        "controlledAsset": {
             "type": "Relationship",
-            "object": "urn:ngsi-ld",
+            "object": "urn:ngsi-ld:Building:Template",
             "jsonSchema": {
                 "type": "Property",
                 "value": {
                     "schemaType": "relationship",
-                    "title": "Est en train d'observer",
+                    "title": "Actif contrôlé",
                     "order": 103,
                     "listOfAllowedRelationships": [
                         "urn:ngsi-ld:Building:Template",
@@ -1548,7 +1559,7 @@
                     "name",
                     "deliveryPointNumber",
                     "fluidType",
-                    "isObserving"
+                    "controlledAsset"
                 ],
                 "description": "Compteur rattaché à un bâtiment ou à un site, source des consommations déclarées.",
                 "minimum": 0,
@@ -2202,6 +2213,76 @@
                 ],
                 "minimum": 0,
                 "description": "Dossier technique justifiant la modulation de l'objectif 2030 d'une EFA (contraintes techniques, architecturales ou disproportion économique)."
+            }
+        }
+    },
+    {
+        "id": "urn:ngsi-ld:WeatherInformation:Template",
+        "type": "Template",
+        "name": {
+            "type": "Property",
+            "value": "Nom de la station",
+            "jsonSchema": {
+                "type": "Property",
+                "value": {
+                    "friendlyAttributeName": "Nom",
+                    "schemaType": "string",
+                    "title": "Nom de la station",
+                    "order": 147
+                }
+            }
+        },
+        "operatStationCode": {
+            "type": "Property",
+            "value": "Code de la station météo de référence OPERAT (Météo-France, 8 chiffres)",
+            "jsonSchema": {
+                "type": "Property",
+                "value": {
+                    "pattern": "^[0-9]{8}$",
+                    "schemaType": "string",
+                    "title": "Code de la station météo de référence OPERAT (Météo-France, 8 chiffres)",
+                    "order": 148
+                }
+            }
+        },
+        "location": {
+            "type": "GeoProperty",
+            "value": {
+                "type": "Point",
+                "coordinates": []
+            },
+            "jsonSchema": {
+                "type": "Property",
+                "value": {
+                    "schemaType": "object",
+                    "order": 149,
+                    "title": "Position de la station"
+                }
+            }
+        },
+        "temperature": {
+            "type": "Property",
+            "value": 0,
+            "unitCode": "CEL",
+            "jsonSchema": {
+                "type": "Property",
+                "value": {
+                    "canSetObservedAt": true,
+                    "canSelfInit": true,
+                    "schemaType": "integer",
+                    "title": "Température extérieure",
+                    "order": 150
+                }
+            }
+        },
+        "jsonSchema": {
+            "type": "Property",
+            "value": {
+                "schemaType": "WeatherInformation",
+                "title": "Information Météo",
+                "description": "Station météo dont la température extérieure sert aux DJU et aux chronologies des bâtiments (de préférence la station Météo-France retenue par OPERAT)",
+                "minimum": 0,
+                "canEntityBeCreated": false
             }
         }
     }

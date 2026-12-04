@@ -3,7 +3,7 @@ import {
     getBooleanProp,
     getDateProp,
     getEnumProp,
-    getIntegerProp,
+    getNumericProp,
     getMultiAttributeProp,
     getRelationshipProp,
     getSimpleTextProp,
@@ -37,7 +37,7 @@ export const RegulatoryQualificationTemplate: StellioTemplate = {
         }),
     },
     tertiaryFloorArea: {
-        ...getIntegerProp({ title: 'Surface de plancher tertiaire (m²)', minimum: 0 }, 'MTK'),
+        ...getNumericProp({ title: 'Surface de plancher tertiaire (m²)', minimum: 0 }, 'MTK'),
     },
     activityCategory: {
         ...getEnumProp({
@@ -46,10 +46,10 @@ export const RegulatoryQualificationTemplate: StellioTemplate = {
         }),
     },
     occupants: {
-        ...getIntegerProp({ title: 'Effectif (personnes)', minimum: 0 }),
+        ...getNumericProp({ title: 'Effectif (personnes)', minimum: 0 }),
     },
     weeklyOpeningHours: {
-        ...getIntegerProp({ title: "Heures d'ouverture par semaine", minimum: 0, maximum: 168 }),
+        ...getNumericProp({ title: "Heures d'ouverture par semaine", minimum: 0, maximum: 168 }),
     },
     operatId: {
         ...getSimpleTextProp({ title: "Référence OPERAT de l'entité fonctionnelle assujettie (EFA)" }),
@@ -67,10 +67,10 @@ export const RegulatoryQualificationTemplate: StellioTemplate = {
         }),
     },
     reportingStartMonth: {
-        ...getIntegerProp({ title: 'Mois de début de la période de déclaration (1 à 12)', minimum: 1, maximum: 12 }),
+        ...getNumericProp({ title: 'Mois de début de la période de déclaration (1 à 12)', minimum: 1, maximum: 12 }),
     },
     reportingStartDay: {
-        ...getIntegerProp({ title: 'Jour de début de la période de déclaration (1 à 31)', minimum: 1, maximum: 31 }),
+        ...getNumericProp({ title: 'Jour de début de la période de déclaration (1 à 31)', minimum: 1, maximum: 31 }),
     },
     isEstablishmentWithoutSiret: {
         ...getBooleanProp({ title: 'Établissement sans SIRET (État, collectivité ou entreprise sans SIRET)' }),
@@ -109,7 +109,7 @@ export const RegulatoryQualificationTemplate: StellioTemplate = {
         ...getMultiAttributeProp({
             propertySchemaDefinition: getSimpleTextProp({ title: "Référence OPERAT de l'EFA liée" }),
             formLabel: 'EFA liées (3 au plus)',
-            subProps: [['allocatedFloorArea', getIntegerProp({ title: 'Surface allouée (m²)', minimum: 0 }, 'MTK')]],
+            subProps: [['allocatedFloorArea', getNumericProp({ title: 'Surface allouée (m²)', minimum: 0 }, 'MTK')]],
         }),
     },
     operatActivities: {
@@ -121,7 +121,7 @@ export const RegulatoryQualificationTemplate: StellioTemplate = {
             subProps: [
                 [
                     'floorArea',
-                    getIntegerProp(
+                    getNumericProp(
                         {
                             title: "Surface de plancher de l'activité (m², facultative pour une seule activité)",
                             minimum: 0,
@@ -132,14 +132,11 @@ export const RegulatoryQualificationTemplate: StellioTemplate = {
             ],
         }),
     },
-    weatherStation: {
-        ...getSimpleTextProp({ title: 'Code Météo-France de la station météo la plus représentative (8 chiffres)' }),
-    },
     referenceYear: {
-        ...getIntegerProp({ title: 'Année de référence (2010 à 2022)', minimum: 2010, maximum: 2022 }),
+        ...getNumericProp({ title: 'Année de référence (2010 à 2022)', minimum: 2010, maximum: 2022 }),
     },
     absoluteTarget2030: {
-        ...getIntegerProp({ title: 'Objectif 2030 en valeur absolue (kWh/m²/an)', minimum: 0 }),
+        ...getNumericProp({ title: 'Objectif 2030 en valeur absolue (kWh/m²/an)', minimum: 0 }),
     },
     deviationJustification: {
         ...getSimpleTextProp({ title: 'Justification des écarts et spécificités du site' }),

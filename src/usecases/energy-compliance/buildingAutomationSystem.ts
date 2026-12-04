@@ -2,7 +2,7 @@ import { StellioTemplate } from 'src/interfaces';
 import {
     getDateProp,
     getEnumProp,
-    getIntegerProp,
+    getNumericProp,
     getRelationshipProp,
     getSimpleTextProp,
 } from '../../utils/blueprintHelpers';
@@ -22,7 +22,7 @@ export const BuildingAutomationSystemTemplate: StellioTemplate = {
         }),
     },
     hvacPower: {
-        ...getIntegerProp(
+        ...getNumericProp(
             { title: 'Puissance nominale des systèmes de chauffage et climatisation (kW)', minimum: 0 },
             'KWT'
         ),
